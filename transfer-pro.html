@@ -1,0 +1,282 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>تحويل بين الحسابات — النسخة المطوّرة — حمادي</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F4F5F7}
+a{color:#1E3A5F}a:hover{color:#0F2440}
+.num{font-variant-numeric:tabular-nums}
+.btn{display:inline-flex;align-items:center;gap:8px;height:40px;padding:0 14px;border-radius:7px;border:1px solid #D5DAE1;background:#fff;color:#101828;font:500 13px Tajawal,sans-serif;cursor:pointer}
+.btn:hover{background:#F2F4F7}
+.kbd{font:600 10.5px ui-monospace,monospace;padding:1px 5px;border-radius:4px;background:#EEF0F3;color:#475467}
+.fld{height:42px;border:1px solid #D5DAE1;border-radius:8px;padding:0 12px;font:500 14px Tajawal,sans-serif;color:#101828;background:#fff;box-sizing:border-box;width:100%}
+.fld:focus,.cel:focus{outline:2px solid #1E3A5F;outline-offset:-1px}
+.lb{display:flex;flex-direction:column;gap:5px;font-size:12px;color:#5B6474;position:relative}
+.gr{width:100%;border-collapse:collapse;font-size:14px}
+.gr th{background:#1E3A5F;color:#fff;font-weight:700;font-size:12.5px;padding:9px 6px}
+.gr td{border-bottom:1px solid #E3E6EB;border-left:1px solid #EEF0F3;padding:0;position:relative;vertical-align:top}
+.gr tr.sel td{background:#F3F7FC}
+.cel{width:100%;height:40px;border:0;background:transparent;padding:0 8px;font:500 14px Tajawal,sans-serif;color:#101828;box-sizing:border-box}
+.sub{font-size:11px;color:#5B6474;padding:0 8px 6px;margin-top:-6px;white-space:nowrap}
+.rec{color:#067647;font-weight:700}.pay{color:#B42318;font-weight:700}
+.dd{position:absolute;top:calc(100% + 4px);right:0;width:330px;z-index:9;background:#fff;border:1px solid #D5DAE1;border-radius:10px;box-shadow:0 14px 34px rgba(16,24,40,.16);padding:6px;max-height:300px;overflow-y:auto}
+.op{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 10px;border-radius:7px;cursor:pointer;font-size:13px;color:#101828}
+.op:hover{background:#EEF3FA}
+.ty{font-size:11px;color:#475467;background:#F2F4F7;border-radius:4px;padding:1px 6px;font-weight:500}
+.cur{height:28px;border:1px solid #D5DAE1;border-radius:6px;background:#fff;font:700 12px Tajawal,sans-serif;color:#1E3A5F;margin:6px;padding:0 4px}
+@media(max-width:760px){.rail{display:none}}
+</style>
+
+<style> .back-home{position:fixed;top:10px;left:14px;z-index:50;background:#0F2440;color:#fff;font:700 13px Tajawal,sans-serif;padding:8px 14px;border-radius:999px;text-decoration:none;box-shadow:0 4px 14px rgba(0,0,0,.2)} @media(max-width:500px){.back-home{display:none}}</style>
+</head>
+<body>
+<div id="app"></div>
+<a class="back-home" href="./">كل الصفحات</a>
+<template id="tpl"><x-dc>
+
+<div style="min-height:100vh;display:flex;flex-wrap:wrap;font-family:Tajawal,sans-serif;color:#101828;direction:rtl">
+  <nav class="rail" aria-label="القائمة الرئيسية" style="flex:0 0 64px;background:#0F2440;display:flex;flex-direction:column;align-items:center;gap:6px;padding:14px 0">
+    <div style="width:38px;height:38px;border-radius:9px;background:#fff;color:#0F2440;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:18px;margin-bottom:12px">ح</div>
+    <a href="#" aria-label="الرئيسية" style="width:44px;height:44px;border-radius:9px;display:flex;align-items:center;justify-content:center;color:#A9B8CC"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg></a>
+    <a href="#" aria-label="الحسابات" style="width:44px;height:44px;border-radius:9px;display:flex;align-items:center;justify-content:center;color:#0F2440;background:#fff"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18M16 15h2"/></svg></a>
+    <a href="#" aria-label="التقارير" style="width:44px;height:44px;border-radius:9px;display:flex;align-items:center;justify-content:center;color:#A9B8CC"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></a>
+  </nav>
+
+  <main style="flex:999 1 560px;min-width:0;display:flex;flex-direction:column">
+    <div style="height:44px;background:#fff;border-bottom:1px solid #E3E6EB;display:flex;align-items:flex-end;gap:2px;padding:0 16px;overflow-x:auto">
+      <div style="padding:10px 16px;font-size:13px;color:#5B6474">الرئيسية</div>
+      <div style="padding:10px 16px;font-size:13px;font-weight:700;color:#1E3A5F;border-bottom:2px solid #1E3A5F">تحويل بين الحسابات</div>
+    </div>
+
+    <div style="padding:20px 24px 24px;display:flex;flex-direction:column;gap:14px;max-width:1480px;width:100%;box-sizing:border-box">
+      <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:12px">
+        <div>
+          <div style="font-size:12px;color:#5B6474">الحسابات › يومية الصندوق</div>
+          <h1 style="margin:4px 0 0;font-size:24px;font-weight:800">تحويل بين الحسابات</h1>
+        </div>
+        <div style="display:flex;gap:18px;font-size:13px;color:#5B6474;align-items:center">
+          <span>المسلسل <b style="color:#101828;font-size:15px">جديد</b></span>
+          <span>رقم الوثيقة <b style="color:#101828;font-size:15px">تلقائي</b></span>
+          <span style="background:#FFF6E5;color:#93500B;border-radius:6px;padding:3px 10px;font-weight:700">مسودة — لم يُحفظ</span>
+        </div>
+      </div>
+
+      <section aria-label="بيانات السند" style="background:#fff;border:1px solid #E3E6EB;border-radius:10px;padding:14px 16px;display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px 14px">
+        <div class="lb" style="grid-column:span 2">الحساب الرئيسي
+          <input class="fld" value="{{headText}}" onChange="{{headType}}" onFocus="{{headOpen}}" onBlur="{{closeAll}}" aria-label="الحساب الرئيسي" style="font-weight:800;font-size:15px"></input>
+          <span class="num" style="font-size:11.5px">{{hInfo}}</span>
+          <sc-if value="{{hOpen}}" hint-placeholder-val="{{ false }}">
+            <div class="dd" role="listbox" style="top:70px"><sc-for list="{{hOpts}}" as="o" hint-placeholder-count="6"><div class="op" role="option" onMouseDown="{{o.pick}}"><span style="display:flex;gap:6px;align-items:center"><b>{{o.name}}</b><span class="ty">{{o.type}}</span></span><span class="num" style="font-size:12px;color:#5B6474">{{o.bal}}</span></div></sc-for></div>
+          </sc-if>
+        </div>
+        <label class="lb">التاريخ<input class="fld num" value="2026/12/02"></input></label>
+        <label class="lb">طريقة الدفع<select class="fld"><option>نقداً</option><option>صك</option><option>حوالة مصرفية</option></select></label>
+        <label class="lb">عملة السند<select class="fld"><option>دينار عراقي</option><option>دولار</option></select></label>
+        <label class="lb">سعر الدولار (د.ع)<input class="fld num" value="{{rateTxt}}" onChange="{{onRate}}"></input></label>
+        <label class="lb" style="grid-column:1 / -1">البيان<input class="fld" placeholder="بيان عام للسند"></input></label>
+      </section>
+
+      <section aria-label="تحويل سريع" style="background:#0F2440;border-radius:12px;padding:14px 16px;display:flex;flex-direction:column;gap:10px;color:#fff">
+        <div style="display:flex;align-items:center;gap:8px;font-weight:800;font-size:15px">
+          <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="#F5B83D" stroke="none"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg>تحويل سريع
+          <span style="font-weight:500;font-size:12px;color:#B9C6D8">من ← إلى ← المبلغ، وينشئ النظام البندين ويوازنهما</span>
+        </div>
+        <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center">
+          <div style="flex:1 1 220px;position:relative">
+            <input class="fld" value="{{qFrom}}" onChange="{{qFromType}}" onFocus="{{qFromOpen}}" onBlur="{{closeAll}}" placeholder="من حساب (يدفع)" aria-label="من حساب" style="border-color:transparent;font-weight:700"></input>
+            <sc-if value="{{qfOpen}}" hint-placeholder-val="{{ false }}"><div class="dd" role="listbox"><sc-for list="{{qfOpts}}" as="o" hint-placeholder-count="6"><div class="op" role="option" onMouseDown="{{o.pick}}"><span style="display:flex;gap:6px;align-items:center"><b>{{o.name}}</b><span class="ty">{{o.type}}</span></span><span class="num" style="font-size:12px;color:#5B6474">{{o.bal}}</span></div></sc-for></div></sc-if>
+          </div>
+          <svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#F5B83D" stroke-width="2.2"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>
+          <div style="flex:1 1 220px;position:relative">
+            <input class="fld" value="{{qTo}}" onChange="{{qToType}}" onFocus="{{qToOpen}}" onBlur="{{closeAll}}" placeholder="إلى حساب (يستلم)" aria-label="إلى حساب" style="border-color:transparent;font-weight:700"></input>
+            <sc-if value="{{qtOpen}}" hint-placeholder-val="{{ false }}"><div class="dd" role="listbox"><sc-for list="{{qtOpts}}" as="o" hint-placeholder-count="6"><div class="op" role="option" onMouseDown="{{o.pick}}"><span style="display:flex;gap:6px;align-items:center"><b>{{o.name}}</b><span class="ty">{{o.type}}</span></span><span class="num" style="font-size:12px;color:#5B6474">{{o.bal}}</span></div></sc-for></div></sc-if>
+          </div>
+          <input class="fld num" value="{{qAmt}}" onChange="{{qAmtType}}" placeholder="المبلغ" aria-label="المبلغ" style="flex:0 1 150px;border-color:transparent;font-weight:800;font-size:16px"></input>
+          <select class="fld" onChange="{{qCurType}}" aria-label="عملة المبلغ" style="flex:0 0 90px;border-color:transparent;font-weight:700"><option value="iqd">د.ع</option><option value="usd">$</option></select>
+          <button onClick="{{qAdd}}" style="height:42px;padding:0 20px;border:0;border-radius:8px;background:#F5B83D;color:#0F2440;font:800 14px Tajawal,sans-serif;cursor:pointer;display:inline-flex;align-items:center;gap:6px">أضف التحويل <span class="kbd" style="background:rgba(15,36,64,.15);color:#0F2440">Enter</span></button>
+        </div>
+      </section>
+
+      <section aria-label="بنود السند" style="background:#fff;border:1px solid #E3E6EB;border-radius:10px">
+        <dc-table class="gr">
+          <dc-thead>
+            <dc-tr>
+              <dc-th style="width:54px;border-top-right-radius:10px">البند</dc-th>
+              <dc-th style="width:120px">مقبوضات</dc-th>
+              <dc-th style="width:120px">مدفوعات</dc-th>
+              <dc-th style="width:64px">العملة</dc-th>
+              <dc-th style="width:120px">المقابل د.ع</dc-th>
+              <dc-th style="min-width:210px">الحساب</dc-th>
+              <dc-th>البيان</dc-th>
+              <dc-th style="width:110px">رقم الصك</dc-th>
+              <dc-th style="width:120px">المندوب</dc-th>
+              <dc-th style="width:50px">مرفق</dc-th>
+              <dc-th style="width:40px;border-top-left-radius:10px"></dc-th>
+            </dc-tr>
+          </dc-thead>
+          <dc-tbody>
+            <sc-for list="{{lines}}" as="l" hint-placeholder-count="6">
+              <dc-tr class="{{l.cls}}" onClick="{{l.focus}}">
+                <dc-td style="text-align:center;border-right:4px solid {{l.pc}}">
+                  <div class="num" style="font-weight:700;color:#5B6474;padding-top:10px">{{l.n}}</div>
+                  <sc-if value="{{l.pl}}" hint-placeholder-val="{{ false }}"><div style="font-size:10.5px;font-weight:700;color:{{l.pc}};padding-bottom:6px">{{l.pl}}</div></sc-if>
+                </dc-td>
+                <dc-td><input class="cel num rec" value="{{l.rec}}" onChange="{{l.onRec}}" placeholder="—" aria-label="مقبوضات البند {{l.n}}"></input></dc-td>
+                <dc-td><input class="cel num pay" value="{{l.pay}}" onChange="{{l.onPay}}" placeholder="—" aria-label="مدفوعات البند {{l.n}}"></input></dc-td>
+                <dc-td style="text-align:center"><select class="cur" onChange="{{l.onCur}}" aria-label="عملة البند {{l.n}}"><option value="iqd" selected="{{l.isIqd}}">د.ع</option><option value="usd" selected="{{l.isUsd}}">$</option></select></dc-td>
+                <dc-td class="num" style="padding:11px 8px;color:#344054;font-weight:700">{{l.eq}}<sc-if value="{{l.isUsd}}" hint-placeholder-val="{{ false }}"><div style="font-size:10.5px;color:#5B6474;font-weight:500">على سعر {{rateTxt}}</div></sc-if></dc-td>
+                <dc-td>
+                  <input class="cel" value="{{l.acc}}" onChange="{{l.onAcc}}" onFocus="{{l.open}}" onBlur="{{closeAll}}" placeholder="اكتب اسم الحساب…" aria-label="حساب البند {{l.n}}" style="font-weight:700"></input>
+                  <div class="sub num">{{l.info}}</div>
+                  <sc-if value="{{l.isOpen}}" hint-placeholder-val="{{ false }}"><div class="dd" role="listbox" style="top:44px"><sc-for list="{{l.opts}}" as="o" hint-placeholder-count="6"><div class="op" role="option" onMouseDown="{{o.pick}}"><span style="display:flex;gap:6px;align-items:center"><b>{{o.name}}</b><span class="ty">{{o.type}}</span></span><span class="num" style="font-size:12px;color:#5B6474">{{o.bal}}</span></div></sc-for></div></sc-if>
+                </dc-td>
+                <dc-td><input class="cel" value="{{l.note}}" onChange="{{l.onNote}}" aria-label="بيان البند {{l.n}}"></input></dc-td>
+                <dc-td><input class="cel num" value="{{l.chq}}" onChange="{{l.onChq}}" aria-label="رقم صك البند {{l.n}}"></input></dc-td>
+                <dc-td><input class="cel" aria-label="مندوب البند {{l.n}}"></input></dc-td>
+                <dc-td style="text-align:center"><sc-if value="{{l.filled}}" hint-placeholder-val="{{ true }}"><button onClick="{{l.onAtt}}" aria-label="إرفاق صورة للبند {{l.n}}" style="margin-top:6px;width:32px;height:30px;border-radius:6px;border:1px solid {{l.attB}};background:{{l.attBg}};color:#1E3A5F;cursor:pointer;display:inline-flex;align-items:center;justify-content:center"><svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M21 11l-8.5 8.5a5 5 0 0 1-7-7L14 4a3.3 3.3 0 0 1 4.7 4.7L10.2 17.2a1.7 1.7 0 0 1-2.4-2.4L15 7.6"/></svg></button></sc-if></dc-td>
+                <dc-td style="text-align:center"><sc-if value="{{l.filled}}" hint-placeholder-val="{{ true }}"><button onClick="{{l.del}}" aria-label="حذف البند {{l.n}}" style="margin-top:6px;width:30px;height:30px;border:0;border-radius:6px;background:transparent;color:#B42318;cursor:pointer;display:inline-flex;align-items:center;justify-content:center"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></svg></button></sc-if></dc-td>
+              </dc-tr>
+            </sc-for>
+          </dc-tbody>
+          <dc-tfoot>
+            <dc-tr style="background:#EEF2F7;font-weight:800">
+              <dc-td colspan="4" style="padding:10px;font-size:13px;color:#1E3A5F">المجموع بالدينار</dc-td>
+              <dc-td class="num" style="padding:10px"><span class="rec">{{tRec}}</span><br><span class="pay">{{tPay}}</span></dc-td>
+              <dc-td colspan="6" style="padding:10px;font-size:13px">الإجمالي: <span class="num">{{tNet}}</span></dc-td>
+            </dc-tr>
+          </dc-tfoot>
+        </dc-table>
+        <div style="padding:8px 12px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px">
+          <button onClick="{{addLine}}" style="height:36px;padding:0 14px;border:1px dashed #B8C2D0;border-radius:7px;background:#fff;color:#1E3A5F;font:700 13px Tajawal,sans-serif;cursor:pointer">+ بند يدوي</button>
+          <span style="font-size:12px;color:#5B6474">البنود ذات الشريط الملوّن نفسه هي تحويل واحد</span>
+        </div>
+      </section>
+
+      <div role="status" style="display:flex;gap:10px;align-items:center;border-radius:10px;padding:12px 16px;font-size:14px;font-weight:700;background:{{stBg}};color:{{stFg}}">
+        <span style="width:10px;height:10px;border-radius:50%;background:{{stFg}};flex:none"></span>{{stText}}
+      </div>
+
+      <div style="background:#0F2440;border-radius:10px;padding:10px;display:flex;flex-wrap:wrap;gap:8px">
+        <button class="btn" style="background:#067647;color:#fff;border-color:#067647;font-weight:700">حفظ <span class="kbd" style="background:rgba(255,255,255,.2);color:#fff">F5</span></button>
+        <button class="btn">السابق <span class="kbd">PgUp</span></button>
+        <button class="btn">التالي <span class="kbd">PgDn</span></button>
+        <button class="btn">طباعة <span class="kbd">F3</span></button>
+        <button class="btn" style="color:#B42318">حذف السند <span class="kbd">F8</span></button>
+        <span style="flex:1"></span>
+        <button class="btn">خروج <span class="kbd">Esc</span></button>
+      </div>
+    </div>
+  </main>
+</div>
+</x-dc></template>
+<script type="module">
+import { mount } from './runtime.js';
+
+class Component extends DCLogic {
+  constructor(p){
+    super(p);
+    const L = (acc, rec, pay, cur, pair, chq, att) => ({ acc, rec, pay, cur, pair, chq: chq || '', att: !!att, note:'' });
+    this.state = { rate:1560, open:null, sel:0, head:'صندوق القاصة', qFrom:'', qTo:'', qAmt:'', qCur:'iqd', nextPair:3, lines:[
+      L('سامر الوفاء خاص','5,000','','iqd',1),
+      L('اسعد نعمان','','5,000','iqd',1,'',true),
+      L('سلام قبرص','100','','usd',2,'4471'),
+      L('صندوق الفرع','','156,000','iqd',2),
+      L('نقليات','','2,000','iqd',0),
+      L('','','','iqd',0)
+    ]};
+  }
+  renderVals() {
+    // حسابات وأرصدة توضيحية (الموجب مدين، السالب دائن)
+    const A = [
+      { name:'صندوق القاصة', type:'صندوق', no:'101', bal:0 },
+      { name:'صندوق الفرع', type:'صندوق', no:'102', bal:3500000 },
+      { name:'سامر الوفاء خاص', type:'مورد', no:'201', bal:-12000 },
+      { name:'اسعد نعمان', type:'مورد', no:'202', bal:-8000 },
+      { name:'سلام قبرص', type:'عميل', no:'35', bal:6214000 },
+      { name:'نقليات', type:'مصاريف', no:'501', bal:45000 }
+    ];
+    const PC = ['transparent','#2563EB','#D97706','#7C3AED','#0D9488','#DB2777'];
+    const st = this.state, ls = st.lines, R = st.rate;
+    const P = (s) => { const n = parseFloat(String(s).replace(/[^\d.]/g, '')); return isNaN(n) ? 0 : n; };
+    const F = (n) => Math.round(n).toLocaleString('en-US');
+    const side = (n) => n === 0 ? '0' : F(Math.abs(n)) + (n > 0 ? ' مدين' : ' دائن');
+    const fmt = (s) => { const d = String(s).replace(/[^\d.]/g, ''); return d === '' ? '' : F(P(d)); };
+    const find = (nm) => A.find((a) => a.name === String(nm || '').trim());
+    const eqOf = (l, v) => P(v) * (l.cur === 'usd' ? R : 1);
+    const set = (i, patch) => { const x = ls.slice(); x[i] = { ...x[i], ...patch }; this.setState({ lines: x }); };
+    const opts = (q, onPick) => A.filter((a) => !q || find(q) || a.name.includes(String(q).trim())).map((a) => ({
+      name:a.name, type:a.type, bal: side(a.bal), pick: (e) => { e.preventDefault(); onPick(a.name); }
+    }));
+    const lines = ls.map((l, i) => {
+      const a = find(l.acc), move = eqOf(l, l.pay) - eqOf(l, l.rec);
+      return {
+        n:i + 1, acc:l.acc, rec:l.rec, pay:l.pay, note:l.note, chq:l.chq,
+        isUsd: l.cur === 'usd', isIqd: l.cur !== 'usd',
+        eq: (l.rec || l.pay) ? F(eqOf(l, l.rec || l.pay)) : '',
+        pc: PC[l.pair % PC.length] || 'transparent', pl: l.pair ? 'تحويل ' + l.pair : '',
+        cls: st.sel === i ? 'sel' : '', filled: !!(l.acc || l.rec || l.pay),
+        info: a ? ('رصيد ' + side(a.bal) + '  ←  ' + side(a.bal + move)) : (l.acc ? 'حساب غير موجود' : ''),
+        attB: l.att ? '#1E3A5F' : '#D5DAE1', attBg: l.att ? '#DCE6F2' : '#fff',
+        isOpen: st.open === i,
+        opts: opts(l.acc, (nm) => { const x = ls.slice(); x[i] = { ...x[i], acc: nm }; this.setState({ lines: x, open: null, sel: i }); }),
+        open: () => this.setState({ open: i, sel: i }),
+        focus: () => { if (st.sel !== i) this.setState({ sel: i }); },
+        onRec: (e) => set(i, { rec: fmt(e.target.value), pay: '' }),
+        onPay: (e) => set(i, { pay: fmt(e.target.value), rec: '' }),
+        onCur: (e) => set(i, { cur: e.target.value }),
+        onAcc: (e) => set(i, { acc: e.target.value }),
+        onNote: (e) => set(i, { note: e.target.value }),
+        onChq: (e) => set(i, { chq: e.target.value }),
+        onAtt: (e) => { e.stopPropagation(); set(i, { att: !l.att }); },
+        del: (e) => { e.stopPropagation(); const x = ls.filter((_, j) => j !== i); this.setState({ lines: x.length ? x : [{ acc:'', rec:'', pay:'', cur:'iqd', pair:0, chq:'', att:false, note:'' }], sel: 0 }); }
+      };
+    });
+    const rec = ls.reduce((s, l) => s + eqOf(l, l.rec), 0), pay = ls.reduce((s, l) => s + eqOf(l, l.pay), 0), net = rec - pay;
+    const h = find(st.head), hb = h ? h.bal : 0, ha = hb + net;
+    const missing = ls.some((l) => (l.rec || l.pay) && !find(l.acc));
+    let s;
+    if (!h) s = { t:'اختر الحساب الرئيسي من القائمة', bg:'#FFF6E5', fg:'#93500B' };
+    else if (missing) s = { t:'يوجد بند فيه مبلغ بحساب غير موجود — اختره من القائمة', bg:'#FFF6E5', fg:'#93500B' };
+    else if (h.type === 'صندوق' && ha < 0) s = { t:'تنبيه: ' + h.name + ' سيصبح ' + side(ha) + ' — المدفوعات أكبر مما فيه', bg:'#FEF3F2', fg:'#B42318' };
+    else if (Math.abs(net) < 1 && rec > 0) s = { t:'السند متوازن — ' + h.name + ' لا يتأثر', bg:'#ECFDF3', fg:'#067647' };
+    else s = { t: h.name + ' يتغيّر بمقدار ' + side(net), bg:'#EFF4FF', fg:'#1D4ED8' };
+    const qAdd = () => {
+      const amt = fmt(st.qAmt);
+      if (!find(st.qFrom) || !find(st.qTo) || !amt) return;
+      const pr = st.nextPair, base = ls.filter((l) => l.acc || l.rec || l.pay);
+      const mk = (acc, rec, pay) => ({ acc, rec, pay, cur: st.qCur, pair: pr, chq:'', att:false, note:'تحويل سريع' });
+      this.setState({ lines: [...base, mk(st.qFrom, amt, ''), mk(st.qTo, '', amt), { acc:'', rec:'', pay:'', cur:'iqd', pair:0, chq:'', att:false, note:'' }], qFrom:'', qTo:'', qAmt:'', nextPair: pr + 1 });
+    };
+    return {
+      lines, tRec: 'مقبوضات ' + F(rec), tPay: 'مدفوعات ' + F(pay), tNet: side(net),
+      rateTxt: F(R), onRate: (e) => this.setState({ rate: P(e.target.value) || 0 }),
+      headText: st.head, hOpen: st.open === 'h', headOpen: () => this.setState({ open:'h' }),
+      headType: (e) => this.setState({ head: e.target.value, open:'h' }),
+      hOpts: opts(find(st.head) ? '' : st.head, (nm) => this.setState({ head: nm, open: null })),
+      hInfo: h ? ('رقم ' + h.no + ' · الرصيد ' + side(hb) + '  ←  بعد السند ' + side(ha)) : '',
+      qFrom: st.qFrom, qTo: st.qTo, qAmt: st.qAmt,
+      qfOpen: st.open === 'qf', qtOpen: st.open === 'qt',
+      qFromOpen: () => this.setState({ open:'qf' }), qToOpen: () => this.setState({ open:'qt' }),
+      qFromType: (e) => this.setState({ qFrom: e.target.value, open:'qf' }),
+      qToType: (e) => this.setState({ qTo: e.target.value, open:'qt' }),
+      qfOpts: opts(find(st.qFrom) ? '' : st.qFrom, (nm) => this.setState({ qFrom: nm, open: null })),
+      qtOpts: opts(find(st.qTo) ? '' : st.qTo, (nm) => this.setState({ qTo: nm, open: null })),
+      qAmtType: (e) => this.setState({ qAmt: fmt(e.target.value) }),
+      qCurType: (e) => this.setState({ qCur: e.target.value }),
+      qAdd,
+      closeAll: () => this.setState({ open: null }),
+      stText: s.t, stBg: s.bg, stFg: s.fg,
+      addLine: () => this.setState({ lines: [...ls, { acc:'', rec:'', pay:'', cur:'iqd', pair:0, chq:'', att:false, note:'' }] })
+    };
+  }
+}
+
+mount('tpl', Component, {});
+</script>
+</body>
+</html>
