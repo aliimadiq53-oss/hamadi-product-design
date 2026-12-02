@@ -1,0 +1,281 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>إضافة منتج — نسخة الهاتف — حمادي</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800;900&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#1E6BB8}a:hover{color:#174F87}
+.num{font-variant-numeric:tabular-nums}
+.cd{background:#fff;border-radius:16px;padding:14px;display:flex;flex-direction:column;gap:12px}
+.ct{font-size:15px;font-weight:800;margin:0;display:flex;align-items:center;gap:8px}
+.sn{width:22px;height:22px;border-radius:7px;display:inline-flex;align-items:center;justify-content:center;font-size:11px;font-weight:900}
+.fld{height:48px;border:1px solid #CBD5E1;border-radius:12px;padding:0 12px;font:600 16px Tajawal,sans-serif;color:#0F172A;background:#fff;box-sizing:border-box;width:100%}
+.fld:focus{outline:0;border-color:#1E6BB8;box-shadow:0 0 0 4px rgba(30,107,184,.14)}
+.lb{display:flex;flex-direction:column;gap:5px;font-size:12px;color:#475569;font-weight:700}
+.hs{display:flex;gap:8px;overflow-x:auto;padding-bottom:2px;scrollbar-width:none}
+.pill{flex:none;height:40px;padding:0 14px;border-radius:999px;border:1px solid #CBD5E1;background:#fff;font:700 13px Tajawal,sans-serif;color:#334155;cursor:pointer}
+.pill.on{background:#0F2440;border-color:#0F2440;color:#fff}
+.chip{flex:none;display:inline-flex;align-items:center;gap:6px;height:40px;padding:0 12px;border-radius:10px;border:1px solid #E3E8EF;background:#F8FAFC;font:600 12.5px Tajawal,sans-serif;color:#0F172A;cursor:pointer}
+.chip.ed{border-color:#1E6BB8;background:#EFF6FF}
+.dot{width:7px;height:7px;border-radius:50%}
+.sg{display:flex;background:#F1F5F9;border-radius:10px;padding:3px;gap:2px}
+.seg{flex:1;height:38px;padding:0 8px;border:0;border-radius:8px;background:transparent;font:700 12.5px Tajawal,sans-serif;color:#475569;cursor:pointer;white-space:nowrap}
+.seg.on{background:#fff;color:#1E6BB8;box-shadow:0 1px 3px rgba(15,23,42,.12)}
+.mini{font-size:11.5px;color:#64748B;font-weight:600}
+.seg2{transition:width .5s cubic-bezier(.2,.8,.2,1)}
+.ib{width:44px;height:44px;border:0;border-radius:12px;background:transparent;display:flex;align-items:center;justify-content:center;cursor:pointer;color:#0F172A}
+</style>
+
+<style>body{display:flex;justify-content:center;align-items:flex-start;padding:24px 0;background:#d9dee5 !important;min-height:100vh;margin:0} #app>div>div{border-radius:32px;box-shadow:0 20px 60px rgba(15,23,42,.25)} @media(max-width:500px){body{padding:0}#app>div>div{border-radius:0;box-shadow:none;width:100vw !important;height:100dvh !important}} .back-home{position:fixed;bottom:14px;left:14px;z-index:50;background:#0F2440;color:#fff;font:700 13px Tajawal,sans-serif;padding:8px 14px;border-radius:999px;text-decoration:none;box-shadow:0 4px 14px rgba(0,0,0,.2)} @media(max-width:500px){.back-home{display:none}}</style>
+</head>
+<body>
+<div id="app"></div>
+<a class="back-home" href="./">كل الصفحات</a>
+<template id="tpl"><x-dc>
+
+<div style="width:390px;height:844px;box-sizing:border-box;display:flex;flex-direction:column;background:#EEF1F5;font-family:Tajawal,sans-serif;color:#0F172A;direction:rtl;overflow:hidden">
+  <header style="background:#fff;border-bottom:1px solid #E3E8EF;padding:6px 8px;display:flex;align-items:center;gap:6px">
+    <button class="ib" aria-label="رجوع"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 6l6 6-6 6"/></svg></button>
+    <div style="flex:1;min-width:0">
+      <div class="mini">منتج جديد</div>
+      <div style="font-size:16px;font-weight:900;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{title}}</div>
+    </div>
+    <div style="width:44px;height:44px;border-radius:50%;background:conic-gradient(#1E6BB8 {{pct}},#E2E8F0 0);display:flex;align-items:center;justify-content:center;flex:none" aria-label="الجاهزية {{pct}}">
+      <div style="width:34px;height:34px;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center;font-size:10.5px;font-weight:900" class="num">{{pct}}</div>
+    </div>
+  </header>
+
+  <div style="flex:1;min-height:0;overflow-y:auto;padding:12px;display:flex;flex-direction:column;gap:12px">
+
+    <section class="cd" aria-label="هوية المنتج">
+      <h2 class="ct"><span class="sn" style="{{s1st}}">{{s1m}}</span>هوية المنتج</h2>
+      <button style="height:56px;border:2px dashed #1E6BB8;border-radius:14px;background:#EFF6FF;color:#1E6BB8;font:800 15px Tajawal,sans-serif;display:flex;align-items:center;justify-content:center;gap:10px;cursor:pointer">
+        <svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 7V5a2 2 0 0 1 2-2h2M17 3h2a2 2 0 0 1 2 2v2M21 17v2a2 2 0 0 1-2 2h-2M7 21H5a2 2 0 0 1-2-2v-2M7 8v8M10 8v8M13 8v8M17 8v8"/></svg>مسح الباركود بالكاميرا
+      </button>
+      <div style="display:flex;gap:8px">
+        <input class="fld num" value="{{barcode}}" onChange="{{onBarcode}}" placeholder="أو اكتب الباركود" aria-label="الباركود" style="font-weight:800;letter-spacing:.5px"></input>
+        <button onClick="{{genBarcode}}" style="flex:none;height:48px;padding:0 12px;border:1px solid #CBD5E1;border-radius:12px;background:#fff;font:700 12.5px Tajawal,sans-serif;cursor:pointer">توليد</button>
+      </div>
+      <input class="fld" value="{{name}}" onChange="{{onName}}" placeholder="اسم المنتج" aria-label="اسم المنتج" style="font-size:17px;font-weight:800"></input>
+      <sc-if value="{{dup}}" hint-placeholder-val="{{ false }}">
+        <div style="background:#FFFBEB;border:1px solid #FDE68A;color:#92400E;border-radius:12px;padding:10px 12px;font-size:12.5px;font-weight:700;line-height:1.7">يوجد منتج مشابه: «سيت فنجان 23876» — <a href="#">افتحه بدل التكرار</a></div>
+      </sc-if>
+      <div class="lb">القسم</div>
+      <div class="hs"><sc-for list="{{cats}}" as="k" hint-placeholder-count="3"><button class="pill {{k.on}}" onClick="{{k.go}}">{{k.n}}</button></sc-for><button class="pill" style="border-style:dashed;color:#1E6BB8">+ جديد</button></div>
+      <div class="lb">من القسم <span class="mini">— اضغط لتغيير أي واحدة</span></div>
+      <div class="hs"><sc-for list="{{chips}}" as="c" hint-placeholder-count="5"><button class="chip {{c.ed}}" onClick="{{c.go}}"><span class="dot" style="background:{{c.dc}}"></span><span class="mini">{{c.l}}</span><b>{{c.v}}</b></button></sc-for></div>
+      <sc-if value="{{editing}}" hint-placeholder-val="{{ false }}">
+        <div style="background:#F8FAFC;border:1px solid #E3E8EF;border-radius:12px;padding:12px;display:flex;flex-direction:column;gap:10px">
+          <b style="font-size:14px">{{edLabel}}</b>
+          <sc-if value="{{edMargin}}" hint-placeholder-val="{{ false }}"><div class="sg"><button class="seg {{edPct}}" onClick="{{edToPct}}">نسبة %</button><button class="seg {{edFix}}" onClick="{{edToFix}}">مبلغ ثابت</button></div></sc-if>
+          <sc-if value="{{edInput}}" hint-placeholder-val="{{ false }}"><div style="display:flex;gap:8px;align-items:center"><input class="fld num" value="{{edVal}}" onChange="{{edOn}}" aria-label="{{edLabel}}" style="text-align:center;font-weight:800"></input><span class="mini">{{edUnit}}</span></div></sc-if>
+          <sc-if value="{{edRound}}" hint-placeholder-val="{{ false }}"><div class="sg"><sc-for list="{{roundOpts}}" as="o" hint-placeholder-count="4"><button class="seg {{o.on}}" onClick="{{o.go}}">{{o.t}}</button></sc-for></div></sc-if>
+          <sc-if value="{{edBool}}" hint-placeholder-val="{{ false }}"><div class="sg"><button class="seg {{edNo}}" onClick="{{edSetNo}}">لا</button><button class="seg {{edYes}}" onClick="{{edSetYes}}">نعم — لكل دفعة</button></div></sc-if>
+          <div style="display:flex;gap:8px"><sc-if value="{{edOwn}}" hint-placeholder-val="{{ false }}"><button class="seg" onClick="{{edReset}}" style="background:#FEF3C7;color:#92400E">إرجاع للقسم</button></sc-if><button class="seg" onClick="{{edClose}}" style="background:#1E6BB8;color:#fff">تم</button></div>
+        </div>
+      </sc-if>
+    </section>
+
+    <section class="cd" aria-label="التسعير">
+      <h2 class="ct"><span class="sn" style="{{s2st}}">{{s2m}}</span>التسعير <span class="mini" style="margin-inline-start:auto">للقطعة</span></h2>
+      <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px">
+        <label class="lb">سعر الشراء<input class="fld num" value="{{buyTxt}}" onChange="{{onBuy}}" placeholder="0" inputmode="numeric" style="font-weight:800"></input></label>
+        <label class="lb">مصاريف<input class="fld num" value="{{expTxt}}" onChange="{{onExp}}" placeholder="0" inputmode="numeric" style="font-weight:800"></input></label>
+      </div>
+      <label class="lb"><span>سعر التحويل للفروع <span class="mini">{{trNote}}</span></span><input class="fld num" value="{{trTxt}}" onChange="{{onTr}}" placeholder="= الكلفة" inputmode="numeric" style="font-weight:800"></input></label>
+
+      <div style="background:#0F2440;border-radius:14px;padding:14px;color:#fff;display:flex;flex-direction:column;gap:12px">
+        <b style="font-size:14px">سلّم السعر</b>
+        <sc-if value="{{hasCost}}" hint-placeholder-val="{{ true }}">
+          <div style="display:flex;height:18px;border-radius:6px;overflow:hidden;background:rgba(255,255,255,.08)">
+            <div class="seg2" style="width:{{wBuy}};background:#64748B"></div><div class="seg2" style="width:{{wExp}};background:#94A3B8"></div><div class="seg2" style="width:{{wCen}};background:#60A5FA"></div><div class="seg2" style="width:{{wWh}};background:#A78BFA"></div><div class="seg2" style="width:{{wRt}};background:#34D399"></div>
+          </div>
+          <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px">
+            <div><div class="mini" style="color:#94A3B8">الكلفة</div><div class="num" style="font-size:17px;font-weight:900">{{costF}}</div></div>
+            <div><div class="mini" style="color:#94A3B8">التحويل</div><div class="num" style="font-size:17px;font-weight:900;color:#93C5FD">{{trF}}</div></div>
+            <div><div class="mini" style="color:#94A3B8">الجملة</div><div class="num" style="font-size:17px;font-weight:900;color:#C4B5FD">{{whF}}</div><div class="mini num" style="color:#C4B5FD">{{whP}}</div></div>
+            <div><div class="mini" style="color:#94A3B8">المفرق</div><div class="num" style="font-size:21px;font-weight:900;color:#6EE7B7">{{rtF}}</div><div class="mini num" style="color:#6EE7B7">{{rtP}}</div></div>
+          </div>
+        </sc-if>
+        <sc-if value="{{noCost}}" hint-placeholder-val="{{ false }}"><div class="mini" style="color:#94A3B8">اكتب سعر الشراء ليُبنى السلّم</div></sc-if>
+      </div>
+
+      <div class="lb">المفرق <span class="mini" style="background:{{mBg}};color:{{mFg}};border-radius:6px;padding:1px 7px;align-self:flex-start">{{mSrc}}</span></div>
+      <div class="sg"><button class="seg {{mPct}}" onClick="{{mToPct}}">نسبة %</button><button class="seg {{mFix}}" onClick="{{mToFix}}">مبلغ ثابت</button></div>
+      <div style="display:flex;gap:8px;align-items:center"><span class="mini" style="flex:none">التحويل +</span><input class="fld num" value="{{mVal}}" onChange="{{onM}}" aria-label="هامش المفرق" inputmode="numeric" style="text-align:center;font-weight:900;font-size:18px"></input><span class="mini" style="flex:none">{{mUnit}}</span></div>
+
+      <div class="lb" style="margin-top:4px">الجملة</div>
+      <div class="sg"><button class="seg {{wOff}}" onClick="{{wNo}}">لا</button><button class="seg {{wPct}}" onClick="{{wToPct}}">نسبة %</button><button class="seg {{wFix}}" onClick="{{wToFix}}">مبلغ ثابت</button></div>
+      <sc-if value="{{whole}}" hint-placeholder-val="{{ true }}">
+        <div style="display:flex;gap:8px;align-items:center"><span class="mini" style="flex:none">التحويل +</span><input class="fld num" value="{{wVal}}" onChange="{{onW}}" aria-label="هامش الجملة" inputmode="numeric" style="text-align:center;font-weight:900;font-size:18px"></input><span class="mini" style="flex:none">{{wUnit}}</span></div>
+        <select class="fld" onChange="{{onTrig}}" aria-label="متى يطبق سعر الجملة" style="font-size:14px"><option value="cust">يُطبق لزبون تاجر جملة</option><option value="carton">يُطبق عند بيع كرتونة</option><option value="qty">يُطبق عند 6 قطع أو أكثر</option></select>
+      </sc-if>
+
+      <div class="lb" style="margin-top:4px">التقريب للأعلى</div>
+      <div class="sg"><sc-for list="{{roundOpts}}" as="o" hint-placeholder-count="4"><button class="seg {{o.on}}" onClick="{{o.go}}">{{o.t}}</button></sc-for></div>
+    </section>
+
+    <section class="cd" aria-label="الوحدات">
+      <h2 class="ct"><span class="sn" style="{{s3st}}">{{s3m}}</span>الوحدات</h2>
+      <div class="sg"><button class="seg {{cNo}}" onClick="{{cartonNo}}">بالقطعة فقط</button><button class="seg {{cYes}}" onClick="{{cartonYes}}">قطعة + كرتونة</button></div>
+      <sc-if value="{{carton}}" hint-placeholder-val="{{ false }}">
+        <div style="display:flex;gap:8px;align-items:center;font-weight:800">الكرتونة فيها<input class="fld num" value="{{factor}}" onChange="{{onFactor}}" aria-label="عدد القطع في الكرتونة" inputmode="numeric" style="width:84px;text-align:center;font-size:18px;font-weight:900"></input>قطعة</div>
+      </sc-if>
+      <sc-if value="{{hasFac}}" hint-placeholder-val="{{ false }}">
+        <div style="display:flex;gap:12px;align-items:center">
+          <div style="border:2px solid #CBD5E1;border-radius:10px;padding:7px;display:grid;grid-template-columns:repeat(6,11px);gap:3px;background:#F8FAFC;flex:none">
+            <sc-for list="{{pieces}}" as="p" hint-placeholder-count="24"><span style="width:11px;height:11px;border-radius:2px;background:#1E6BB8;opacity:{{p.o}}"></span></sc-for>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:4px;font-size:13px">
+            <div>شراء كرتونة <b class="num" style="color:#047857">+{{fac}}</b></div>
+            <div>بيع كرتونة <b class="num" style="color:#B91C1C">−{{fac}}</b></div>
+            <div>سعرها <b class="num">{{cartonPrice}}</b></div>
+          </div>
+        </div>
+      </sc-if>
+    </section>
+
+    <section class="cd" aria-label="الفروع">
+      <h2 class="ct"><span class="sn" style="{{s4st}}">{{s4m}}</span>الأسعار في الفروع</h2>
+      <sc-for list="{{branches}}" as="b" hint-placeholder-count="3">
+        <div style="border:1px solid {{b.bd}};background:{{b.bg}};border-radius:12px;padding:10px 12px;display:flex;flex-direction:column;gap:4px">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:6px"><b style="font-size:13.5px">{{b.n}}</b><span class="mini" style="background:{{b.cb}};color:{{b.cf}};border-radius:6px;padding:1px 7px">{{b.src}}</span></div>
+          <div style="display:flex;align-items:center;gap:8px">
+            <input class="fld num" value="{{b.price}}" onChange="{{b.on}}" aria-label="سعر المفرق في {{b.n}}" inputmode="numeric" style="height:42px;font-size:20px;font-weight:900;color:{{b.pc}};background:transparent;border-color:transparent;padding:0"></input>
+            <sc-if value="{{b.custom}}" hint-placeholder-val="{{ false }}"><button onClick="{{b.reset}}" style="flex:none;height:32px;border:0;background:#fff;border-radius:8px;color:#1E6BB8;font:800 12px Tajawal,sans-serif;cursor:pointer;padding:0 10px">إرجاع</button></sc-if>
+          </div>
+          <div class="mini" style="display:flex;justify-content:space-between"><span>{{b.wh}}</span><span>{{b.ct}}</span></div>
+        </div>
+      </sc-for>
+      <button onClick="{{resetAll}}" style="height:40px;border:1px solid #CBD5E1;border-radius:10px;background:#fff;color:#1E6BB8;font:800 13px Tajawal,sans-serif;cursor:pointer">كل الفروع حسب القاعدة</button>
+    </section>
+    <div style="height:4px"></div>
+  </div>
+
+  <footer style="background:#fff;border-top:1px solid #E3E8EF;padding:10px 12px 18px;display:flex;flex-direction:column;gap:8px">
+    <div style="display:flex;justify-content:space-between;align-items:center;font-size:12.5px;font-weight:700"><span style="color:{{saveC}}">{{saveMsg}}</span><span class="num" style="font-weight:900;font-size:15px">{{rtF}} د.ع</span></div>
+    <div style="display:flex;gap:8px">
+      <button style="flex:1;height:52px;border:0;border-radius:14px;background:#1E6BB8;color:#fff;font:900 16px Tajawal,sans-serif;cursor:pointer;{{saveSt}}">حفظ المنتج</button>
+      <button aria-label="حفظ وإضافة آخر" style="width:52px;height:52px;border:1px solid #CBD5E1;border-radius:14px;background:#fff;color:#1E6BB8;font:900 22px Tajawal,sans-serif;cursor:pointer">+</button>
+    </div>
+  </footer>
+</div>
+</x-dc></template>
+<script type="module">
+import { mount } from './runtime.js';
+
+class Component extends DCLogic {
+  constructor(p){ super(p); this.state = { name:'سيت فنجان 23877', cat:'home', barcode:'6900000238776', buy:'12,000', exp:'750', trOwn:null, own:{}, cus:{}, edit:null, carton:true, factor:'24', ov:{ w:18000 }, trig:'cust' }; }
+  renderVals() {
+    const st = this.state;
+    const CAT = {
+      home:{ n:'منزلية › أطقم ضيافة', m:37, wm:20, r:250, exp:false, re:10 },
+      elec:{ n:'كهربائيات › شواحن', m:30, wm:15, r:250, exp:false, re:20 },
+      food:{ n:'غذائية › معلبات', m:15, wm:8, r:250, exp:true, re:50 }
+    };
+    const c = CAT[st.cat];
+    const P = (s) => { const n = parseFloat(String(s).replace(/[^\d.]/g, '')); return isNaN(n) ? 0 : n; };
+    const F = (n) => Math.round(n).toLocaleString('en-US');
+    const DEF = { m:c.m, mMode:'pct', wm:c.wm, wMode:'pct', round:c.r, exp:c.exp, re:c.re };
+    const own = st.own, cus = st.cus;
+    const G = (k, mk) => own[mk || k] ? cus[k] : DEF[k];
+    const setC = (mk, patch) => this.setState({ own: { ...own, [mk]: true }, cus: { ...DEF, ...cus, ...patch } });
+    const unset = (mk) => { const o = { ...own }; delete o[mk]; this.setState({ own: o }); };
+    const m = G('m'), mMode = G('mMode','m'), wm = G('wm'), wMode = G('wMode','wm'), rnd = G('round'), exp = G('exp'), re = G('re');
+    const whole = wMode !== 'off';
+    const buy = P(st.buy), ex = P(st.exp), cost = buy + ex, tr = st.trOwn !== null ? st.trOwn : cost;
+    const up = (x) => rnd ? Math.ceil(x / rnd) * rnd : Math.round(x);
+    const priceOf = (v, md) => tr ? up(tr + (md === 'pct' ? tr * v / 100 : v)) : 0;
+    const rt = priceOf(m, mMode), wh = whole ? priceOf(wm, wMode) : 0;
+    const mStr = (v, md) => md === 'pct' ? v + '%' : '+' + F(v);
+    const fac = Math.round(P(st.factor)), hasFac = st.carton && fac > 1;
+    const top = Math.max(rt, wh, tr, cost) || 1, pc = (v) => Math.max(0, v / top * 100).toFixed(2) + '%';
+    const B = [['g','قبرص الجنينة'],['w','قبرص الوفود'],['x','مركز قبرص للحليب - الجنينه']];
+    const branches = B.map(([k, n]) => {
+      const custom = st.ov[k] !== undefined, price = custom ? st.ov[k] : rt, loss = cost && price && price < cost;
+      return {
+        n, custom, price: price ? F(price) : '',
+        src: loss ? 'خسارة!' : (custom ? 'مخصص' : 'حسب القاعدة'),
+        cb: loss ? '#FEE2E2' : (custom ? '#FEF3C7' : '#E0EDFB'), cf: loss ? '#B91C1C' : (custom ? '#92400E' : '#1E5A99'),
+        bd: loss ? '#FCA5A5' : (custom ? '#FCD34D' : '#E3E8EF'), bg: loss ? '#FEF2F2' : (custom ? '#FFFBEB' : '#fff'),
+        pc: loss ? '#B91C1C' : '#0F172A',
+        wh: whole && wh ? 'جملة ' + F(wh) : 'بلا جملة', ct: hasFac && price ? 'كرتونة ' + F(price * fac) : '',
+        on: (e) => this.setState({ ov: { ...st.ov, [k]: P(e.target.value) } }),
+        reset: () => { const ov = { ...st.ov }; delete ov[k]; this.setState({ ov }); }
+      };
+    });
+    const anyLoss = branches.some((b) => b.src === 'خسارة!');
+    const CH = [
+      ['m','هامش المفرق', mStr(m, mMode)], ['wm','هامش الجملة', whole ? mStr(wm, wMode) : 'لا'],
+      ['round','التقريب', rnd ? 'لأقرب ' + F(rnd) : 'بدون'], ['exp','الصلاحية', exp ? 'تُتبع' : 'لا'], ['re','حد الطلب', re + ' قطعة']
+    ];
+    const chips = CH.map(([k, l, v]) => ({ l, v, ed: st.edit === k ? 'ed' : '', dc: own[k] ? '#F59E0B' : '#3B82F6', go: () => this.setState({ edit: st.edit === k ? null : k }) }));
+    const e = st.edit;
+    const RO = [[0,'بدون'],[250,'250'],[500,'500'],[1000,'1,000']];
+    const roundOpts = RO.map(([v, t]) => ({ t, on: rnd === v ? 'on' : '', go: () => setC('round', { round: v }) }));
+    const edMd = e === 'm' ? mMode : (e === 'wm' ? wMode : '');
+    const edV = e === 'm' ? m : (e === 'wm' ? wm : (e === 're' ? re : 0));
+    const ok = [!!st.name.trim() && !!st.barcode.trim(), cost > 0 && !anyLoss, !st.carton || hasFac, rt > 0 && !anyLoss];
+    const done = ok.filter(Boolean).length;
+    const sn = (i) => ok[i] ? 'background:#1E6BB8;color:#fff' : 'background:#E2E8F0;color:#475569';
+    const msg = !ok[0] ? 'ينقص: الاسم أو الباركود' : (!cost ? 'ينقص: سعر الشراء' : (anyLoss ? 'يوجد فرع يبيع بخسارة' : (!ok[2] ? 'اكتب عدد القطع في الكرتونة' : 'كل شيء جاهز للحفظ')));
+    const pieces = []; for (let i = 0; i < Math.min(fac, 48); i++) pieces.push({ o: 1 - (i % 8) * 0.06 });
+    return {
+      title: st.name.trim() || 'منتج جديد',
+      name: st.name, onName: (ev) => this.setState({ name: ev.target.value }),
+      dup: st.name.includes('فنجان'),
+      barcode: st.barcode, onBarcode: (ev) => this.setState({ barcode: ev.target.value }),
+      genBarcode: () => this.setState({ barcode: '69000' + String(Math.floor(10000000 + Math.random() * 89999999)) }),
+      barcodeShow: st.barcode || '—',
+      cats: Object.keys(CAT).map((k) => ({ n: CAT[k].n, on: st.cat === k ? 'on' : '', go: () => this.setState({ cat: k, own: {}, cus: {}, edit: null }) })),
+      chips, editing: !!e,
+      edLabel: e ? CH.find((x) => x[0] === e)[1] : '',
+      edMargin: e === 'm' || e === 'wm', edInput: e === 'm' || (e === 'wm' && whole) || e === 're', edRound: e === 'round', edBool: e === 'exp',
+      edPct: edMd === 'pct' ? 'on' : '', edFix: edMd === 'fix' ? 'on' : '',
+      edToPct: () => e === 'm' ? setC('m', { mMode:'pct', m:c.m }) : setC('wm', { wMode:'pct', wm:c.wm }),
+      edToFix: () => e === 'm' ? setC('m', { mMode:'fix', m:5000 }) : setC('wm', { wMode:'fix', wm:3000 }),
+      edVal: edMd === 'fix' ? F(edV) : String(edV), edUnit: e === 're' ? 'قطعة' : (edMd === 'pct' ? '%' : 'د.ع'),
+      edOn: (ev) => e === 'm' ? setC('m', { m: P(ev.target.value) }) : (e === 'wm' ? setC('wm', { wm: P(ev.target.value) }) : setC('re', { re: P(ev.target.value) })),
+      edNo: exp ? '' : 'on', edYes: exp ? 'on' : '', edSetNo: () => setC('exp', { exp:false }), edSetYes: () => setC('exp', { exp:true }),
+      edOwn: !!(e && own[e]), edReset: () => unset(e), edClose: () => this.setState({ edit: null }),
+      roundOpts,
+      buyTxt: st.buy, onBuy: (ev) => { const v = P(ev.target.value); this.setState({ buy: v ? F(v) : '' }); },
+      expTxt: st.exp, onExp: (ev) => { const v = P(ev.target.value); this.setState({ exp: v ? F(v) : '' }); },
+      trTxt: tr ? F(tr) : '', onTr: (ev) => this.setState({ trOwn: P(ev.target.value) }),
+      trNote: st.trOwn !== null && st.trOwn !== cost ? '· مخصص' : '· = الكلفة',
+      hasCost: cost > 0, noCost: !cost,
+      wBuy: pc(buy), wExp: pc(ex), wCen: pc(Math.max(0, tr - cost)), wWh: pc(whole ? Math.max(0, wh - tr) : 0), wRt: pc(Math.max(0, rt - (whole ? Math.max(wh, tr) : tr))),
+      costF: F(cost), trF: F(tr), whF: wh ? F(wh) : '—', rtF: rt ? F(rt) : '—',
+      whP: wh ? F(wh - cost) + ' · ' + Math.round((wh - cost) / cost * 100) + '%' : '', rtP: rt ? F(rt - cost) + ' · ' + Math.round((rt - cost) / cost * 100) + '%' : '',
+      whole,
+      mPct: mMode === 'pct' ? 'on' : '', mFix: mMode === 'fix' ? 'on' : '',
+      mToPct: () => setC('m', { mMode:'pct', m:c.m }), mToFix: () => setC('m', { mMode:'fix', m:5000 }),
+      mVal: mMode === 'fix' ? F(m) : String(m), onM: (ev) => setC('m', { m: P(ev.target.value) }), mUnit: mMode === 'pct' ? '%' : 'د.ع',
+      mSrc: own.m ? 'مخصص' : 'من القسم', mBg: own.m ? '#FEF3C7' : '#E0EDFB', mFg: own.m ? '#92400E' : '#1E5A99',
+      wOff: whole ? '' : 'on', wPct: wMode === 'pct' ? 'on' : '', wFix: wMode === 'fix' ? 'on' : '',
+      wNo: () => setC('wm', { wMode:'off' }), wToPct: () => setC('wm', { wMode:'pct', wm:c.wm }), wToFix: () => setC('wm', { wMode:'fix', wm:3000 }),
+      wVal: wMode === 'fix' ? F(wm) : String(wm), onW: (ev) => setC('wm', { wm: P(ev.target.value) }), wUnit: wMode === 'pct' ? '%' : 'د.ع',
+      onTrig: (ev) => this.setState({ trig: ev.target.value }),
+      carton: !!st.carton, cNo: st.carton ? '' : 'on', cYes: st.carton ? 'on' : '',
+      cartonNo: () => this.setState({ carton:false }), cartonYes: () => this.setState({ carton:true }),
+      factor: st.factor, onFactor: (ev) => this.setState({ factor: ev.target.value.replace(/[^\d]/g, '') }),
+      hasFac, fac: String(fac), pieces, cartonPrice: rt ? F(rt * fac) : '—',
+      branches, resetAll: () => this.setState({ ov: {} }),
+      s1st: sn(0), s2st: sn(1), s3st: sn(2), s4st: sn(3),
+      s1m: ok[0] ? '✓' : '1', s2m: ok[1] ? '✓' : '2', s3m: ok[2] ? '✓' : '3', s4m: ok[3] ? '✓' : '4',
+      pct: Math.round(done / 4 * 100) + '%',
+      checks: [['الهوية', ok[0]], ['التسعير', ok[1]], ['الوحدات', ok[2]], ['الفروع', ok[3]]].map(([t, b]) => ({ t, m: b ? '✓' : '○', col: b ? '#047857' : '#64748B' })),
+      saveMsg: msg, saveC: done === 4 ? '#047857' : '#B45309', saveSt: done === 4 ? '' : 'opacity:.5'
+    };
+  }
+}
+
+mount('tpl', Component, {});
+</script>
+</body>
+</html>
